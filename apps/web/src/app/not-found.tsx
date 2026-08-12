@@ -13,8 +13,8 @@ export default async function NotFound() {
           <MapPinOff className="size-6 text-muted-foreground" aria-hidden="true" />
         </span>
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">404</p>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight">{t("notFoundTitle")}</h1>
-        <p className="mt-3 leading-7 text-muted-foreground">{t("notFoundDescription")}</p>
+        <h1 className="mt-3 text-balance text-2xl font-semibold tracking-tight">{t("notFoundTitle")}</h1>
+        <p className="mt-3 text-balance leading-7 text-muted-foreground">{t("notFoundDescription")}</p>
         <Button asChild className="mt-8"><Link href="/demo"><ArrowLeft className="size-4" />{t("goHome")}</Link></Button>
       </div>
     </main>

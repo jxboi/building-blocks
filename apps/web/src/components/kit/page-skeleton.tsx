@@ -2,11 +2,13 @@ import { useTranslations } from "next-intl";
 
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { PAGE_MEASURE } from "@/lib/design/layout";
+import { cn } from "@/lib/utils";
 
 export function PageSkeleton() {
   const t = useTranslations("common");
   return (
-    <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 md:px-8" role="status" aria-busy="true" aria-label={t("loadingPage")}>
+    <div className={cn(PAGE_MEASURE, "grid gap-5 pb-12 pt-8 md:gap-6 md:pt-10")} role="status" aria-busy="true" aria-label={t("loadingPage")}>
       <div className="space-y-3">
         <Skeleton className="h-4 w-32" />
         <Skeleton className="h-9 w-72 max-w-full" />

@@ -66,14 +66,14 @@ export function BannerStack({ banners, labels }: { banners: readonly BannerActiv
             </p>
             {banner.kind === "demo" ? <DemoRefreshButton label={labels.demoRefresh} busyLabel={labels.demoRefreshing} /> : null}
             {banner.kind === "versionRefresh" ? (
-              <Button variant="ghost" size="xs" className="text-current" onClick={() => window.location.reload()}>
+              <Button variant="ghost" size="sm" className="text-current" onClick={() => window.location.reload()}>
                 {labels.reload}
               </Button>
             ) : null}
             {meta.dismissible ? (
               <Button
                 variant="ghost"
-                size="icon-xs"
+                size="icon-sm"
                 className="-mr-1 text-current"
                 aria-label={labels.dismiss}
                 onClick={() => setDismissed((current) => (current.includes(banner.kind) ? current : [...current, banner.kind]))}

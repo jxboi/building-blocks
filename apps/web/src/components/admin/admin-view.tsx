@@ -6,7 +6,9 @@ import { FilterBar, type FilterDefinition } from "@/components/kit/filter-bar";
 import { StatusBadge, type ShellStatus } from "@/components/kit/status-badge";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
+import { PAGE_MEASURE } from "@/lib/design/layout";
 import type { AdminSection } from "@/lib/navigation/routes";
+import { cn } from "@/lib/utils";
 
 type AdminRow = { id: string; name: string; type: string; status: ShellStatus; updated: string };
 
@@ -40,7 +42,7 @@ export function AdminView({ section }: { section?: AdminSection }) {
         breadcrumbs={[{ label: "Admin", href: "/admin" }, ...(section ? [{ label: title }] : [])]}
         actions={<Button><Plus className="size-4" />Create</Button>}
       />
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-6 md:px-8 md:py-8">
+      <div className={cn(PAGE_MEASURE, "grid gap-5 pb-12 pt-2 md:gap-6")}>
         <section className="grid gap-4 sm:grid-cols-3">
           <StatTile label="Active users" value="12,482" detail="4.8% this month" icon={Users} />
           <StatTile label="Organisations" value="846" detail="21 new this month" icon={Building2} />

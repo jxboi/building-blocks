@@ -58,7 +58,7 @@ export function UserMenu({ compact = false }: { compact?: boolean }) {
           className={
             compact
               ? "mx-auto flex size-8 rounded-full p-0"
-              : "h-auto w-full justify-start gap-2 border-sidebar-border/80 bg-sidebar-accent/25 px-1.5 py-1.5 text-sidebar-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground aria-expanded:bg-sidebar-accent/70"
+              : "h-9 w-full justify-start gap-2 border-sidebar-border/80 bg-sidebar-accent/25 px-1.5 text-sidebar-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground aria-expanded:bg-sidebar-accent/70"
           }
         >
           <Avatar className="size-7">
@@ -104,7 +104,7 @@ export function UserMenu({ compact = false }: { compact?: boolean }) {
             <span className="text-muted-foreground">Monthly runs</span>
             <span className="font-mono text-muted-foreground/80">7.4k / 10k</span>
           </div>
-          <Progress value={74} className="h-1.5" />
+          <Progress value={74} className="h-1.5" aria-label="Monthly runs used: 7.4 thousand of 10 thousand" />
         </div>
 
         <DropdownMenuSeparator />

@@ -53,7 +53,7 @@ export function WorkspaceSwitcher({
         ) : (
           <Button
             variant="ghost"
-            className="h-auto w-full justify-start gap-2 border-sidebar-border/80 bg-sidebar-accent/30 px-1.5 py-1.5 text-sidebar-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground aria-expanded:bg-sidebar-accent/70"
+            className="h-9 w-full justify-start gap-2 border-sidebar-border/80 bg-sidebar-accent/30 px-1.5 text-sidebar-foreground hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground aria-expanded:bg-sidebar-accent/70"
           >
             {avatar}
             <span className="min-w-0 flex-1 text-left">

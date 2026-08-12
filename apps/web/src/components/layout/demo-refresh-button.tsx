@@ -24,7 +24,7 @@ export function DemoRefreshButton({
   return (
     <Button
       variant="ghost"
-      size="xs"
+      size="sm"
       className="hidden min-w-24 justify-start disabled:opacity-70 sm:inline-flex"
       disabled={isRefreshing}
       aria-busy={isRefreshing}

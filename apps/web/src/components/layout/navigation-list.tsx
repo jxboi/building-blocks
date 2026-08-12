@@ -209,7 +209,10 @@ function NavigationGroup({
         />
       </CollapsibleTrigger>
       <CollapsibleContent>
-        <ul className="ml-4 mt-1 flex flex-col gap-0.5 border-l border-sidebar-border pl-2.5">
+        {/* The rail sits under the parent's icon and the child labels line up
+            with the parent's label, so a nested item never reads as if it
+            outdents its own parent. */}
+        <ul className="ml-4 mt-1 flex flex-col gap-0.5 border-l border-sidebar-border pl-3.5">
           {item.children?.map((child) => {
             const childHref = hrefOf(child.href, workspace);
             return (

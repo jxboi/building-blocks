@@ -13,8 +13,8 @@ export default async function ForbiddenPage() {
           <ShieldX className="size-6 text-destructive" aria-hidden="true" />
         </span>
         <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">403</p>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight">{t("forbiddenTitle")}</h1>
-        <p className="mt-3 leading-7 text-muted-foreground">{t("forbiddenDescription")}</p>
+        <h1 className="mt-3 text-balance text-2xl font-semibold tracking-tight">{t("forbiddenTitle")}</h1>
+        <p className="mt-3 text-balance leading-7 text-muted-foreground">{t("forbiddenDescription")}</p>
         <Button asChild className="mt-8"><Link href="/demo">{t("goHome")}<ArrowRight className="size-4" /></Link></Button>
       </div>
     </main>

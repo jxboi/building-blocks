@@ -12,7 +12,7 @@
     "learnMore": "Learn more",
     "openMenu": "Open menu",
     "openNavigation": "Open navigation",
-    "openNotifications": "Open notifications",
+    "openNotifications": "Notifications, {count} unread",
     "openCommandPalette": "Open command palette",
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar",

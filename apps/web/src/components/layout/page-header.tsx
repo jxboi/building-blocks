@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
 import type { Breadcrumb } from "@/lib/navigation/breadcrumbs";
+import { PAGE_MEASURE } from "@/lib/design/layout";
+import { cn } from "@/lib/utils";
 
 export function PageHeader({
   eyebrow,
@@ -19,7 +21,7 @@ export function PageHeader({
 }) {
   return (
     <div className="page-enter">
-      <div className="mx-auto max-w-6xl px-4 pb-5 pt-8 md:px-8 md:pb-8 md:pt-10">
+      <div className={cn(PAGE_MEASURE, "pb-5 pt-8 md:pb-6 md:pt-10")}>
         {breadcrumbs?.length ? (
           <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1 text-xs text-muted-foreground">
             {breadcrumbs.map((item, index) => (
@@ -47,7 +49,7 @@ export function PageHeader({
             ) : null}
             <h1 className="text-balance text-2xl font-semibold tracking-tight">{title}</h1>
             {description ? (
-              <p className="mt-1.5 max-w-3xl text-sm leading-6 text-muted-foreground">
+              <p className="mt-1.5 max-w-3xl text-pretty text-sm leading-6 text-muted-foreground">
                 {description}
               </p>
             ) : null}

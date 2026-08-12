@@ -1,11 +1,11 @@
-import type { Route } from "next";
-import Link from "next/link";
 import { FolderKanban, Plus } from "lucide-react";
 
 import { EmptyState } from "@/components/kit/empty-state";
 import { FilterBar, type FilterDefinition } from "@/components/kit/filter-bar";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
+import { PAGE_MEASURE } from "@/lib/design/layout";
+import { cn } from "@/lib/utils";
 
 const filters: readonly FilterDefinition[] = [
   { id: "status", label: "Status", type: "enum", options: [{ label: "Active", value: "active" }] },
@@ -33,17 +33,15 @@ export function ModulePlaceholder({
         breadcrumbs={breadcrumbs}
         actions={<Button><Plus className="size-4" />Create</Button>}
       />
-      <div className="mx-auto grid max-w-6xl gap-4 px-4 py-6 md:px-8 md:py-8">
+      <div className={cn(PAGE_MEASURE, "grid gap-4 pb-12 pt-2")}>
         <FilterBar definitions={filters} />
         <EmptyState
           icon={FolderKanban}
           title="Route ready for registration"
-          description="The shell owns this page scaffold; the feature module can now register navigation, permissions, help, filters, and its product surface without editing the sidebar."
-          actionLabel="Open design catalogue"
+          description="The shell owns this scaffold. A feature module registers navigation, permissions, help, and filters here without editing the sidebar."
+          actionLabel="Review component states"
+          actionHref="/design"
         />
-        <Button asChild variant="link" className="justify-self-center">
-          <Link href={"/design" as Route}>Review component states</Link>
-        </Button>
       </div>
     </>
   );

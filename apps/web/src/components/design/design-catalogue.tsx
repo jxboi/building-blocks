@@ -105,7 +105,7 @@ function ThemeSpecimen({ mode }: { mode: "light" | "dark" }) {
           <CardDescription>Components consume semantic tokens only.</CardDescription>
         </CardHeader>
         <CardContent className="grid gap-3">
-          <Progress value={78} />
+          <Progress value={78} aria-label="Example progress: 78 percent" />
           <div className="flex flex-wrap gap-2">
             <StatusBadge status="active" />
             <StatusBadge status="pending" />

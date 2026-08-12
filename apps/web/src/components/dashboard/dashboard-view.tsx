@@ -31,6 +31,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
+import { PAGE_MEASURE } from "@/lib/design/layout";
+import { cn } from "@/lib/utils";
 
 const chartData = [
   { label: "2 Jun", completed: 16, created: 21 },
@@ -113,7 +115,7 @@ export async function DashboardView({
         }
       />
 
-      <div className="page-enter-delayed mx-auto grid max-w-6xl gap-5 px-4 pb-10 pt-1 md:gap-6 md:px-8 md:pb-12 md:pt-2">
+      <div className={cn(PAGE_MEASURE, "page-enter-delayed grid gap-5 pb-12 pt-2 md:gap-6")}>
         <Card className="relative overflow-hidden py-0">
           <div className="surface-grid pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
           <CardContent className="relative grid gap-5 px-5 py-5 md:grid-cols-3 md:px-6 md:py-6">
@@ -193,7 +195,10 @@ export async function DashboardView({
             </CardFooter>
           </Card>
 
-          <Card id="attention" className="scroll-mt-20">
+          {/* self-start: a card should end where its content ends. Stretching
+              to match a taller neighbour left ~140px of dead space inside a
+              visible border. */}
+          <Card id="attention" className="scroll-mt-20 self-start">
             <CardHeader>
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
@@ -274,7 +279,7 @@ export async function DashboardView({
             </CardFooter>
           </Card>
 
-          <Card>
+          <Card className="self-start">
             <CardHeader>
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">

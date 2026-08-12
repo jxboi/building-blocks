@@ -10,6 +10,8 @@ import { UserMenu } from "@/components/layout/user-menu";
 import { WorkspaceSwitcher } from "@/components/layout/workspace-switcher";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { SHELL_RAIL } from "@/lib/design/layout";
+import { cn } from "@/lib/utils";
 
 export function AppSidebar({
   workspace,
@@ -40,7 +42,7 @@ export function AppSidebar({
       data-collapsed={collapsed}
       className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-sidebar text-sidebar-foreground"
     >
-      <div className="shrink-0 border-b border-sidebar-border/80 p-2">
+      <div className={cn(SHELL_RAIL, "flex shrink-0 items-center border-b border-sidebar-border/80 px-2")}>
         {collapsed ? (
           <Tooltip>
             <TooltipTrigger asChild>
@@ -60,7 +62,7 @@ export function AppSidebar({
             </TooltipContent>
           </Tooltip>
         ) : (
-          <div className="flex items-center gap-1.5">
+          <div className="flex w-full items-center gap-1.5">
             <div className="min-w-0 flex-1">
               <WorkspaceSwitcher workspace={workspace} />
             </div>
@@ -107,7 +109,7 @@ export function AppSidebar({
           </div>
         ))}
       </div>
-      <div className="shrink-0 border-t border-sidebar-border/80 p-2">
+      <div className={cn(SHELL_RAIL, "flex shrink-0 items-center border-t border-sidebar-border/80 px-2")}>
         <UserMenu compact={collapsed} />
       </div>
     </aside>

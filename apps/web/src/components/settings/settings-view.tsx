@@ -8,7 +8,9 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
+import { PAGE_MEASURE } from "@/lib/design/layout";
 import type { SettingsSection } from "@/lib/navigation/routes";
+import { cn } from "@/lib/utils";
 
 const sectionCopy: Record<SettingsSection, { title: string; description: string; scope: string }> = {
   profile: { title: "Profile", description: "Manage how your name and profile appear to people you work with.", scope: "Personal settings" },
@@ -42,7 +44,7 @@ export function SettingsView({ section }: { section: SettingsSection }) {
         description={copy.description}
         breadcrumbs={[{ label: "Settings", href: "/settings/profile" }, { label: copy.title }]}
       />
-      <div className="mx-auto grid max-w-5xl gap-6 px-4 py-6 md:px-8 md:py-8">
+      <div className={cn(PAGE_MEASURE, "grid gap-5 pb-12 pt-2 md:gap-6")}>
         <InlineAlert
           title="Frontend contract ready"
           description="This settings route uses the shared shell and can be connected to the generated API types when its owning module lands."

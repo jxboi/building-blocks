@@ -61,7 +61,9 @@ export function TopBar({
       >
         <Search className="size-3.5" strokeWidth={1.8} aria-hidden="true" />
         <span className="truncate">{t("shell.searchHint")}</span>
-        <kbd className="ml-auto hidden rounded border border-border/70 bg-background/70 px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground/80 sm:inline">
+        {/* Full-strength muted-foreground: at /80 this hint failed the 4.5:1
+            contrast minimum against the search field on every shell page. */}
+        <kbd className="ml-auto hidden rounded border border-border/70 bg-background/70 px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground sm:inline">
           {t("shell.searchShortcut")}
         </kbd>
       </Button>
@@ -100,8 +102,9 @@ export function TopBar({
             <Button variant="ghost" size="icon-sm" className="relative">
               <Bell className="size-4" strokeWidth={1.8} aria-hidden="true" />
               <span className="absolute right-1 top-1 size-1.5 rounded-full bg-primary ring-2 ring-background" aria-hidden="true" />
-              <span className="sr-only">3</span>
-              <span className="sr-only">{t("common.openNotifications")}</span>
+              {/* One accessible name, not two sibling sr-only spans — those
+                  concatenated into "3 Open notifications". */}
+              <span className="sr-only">{t("common.openNotifications", { count: 3 })}</span>
             </Button>
           </TooltipTrigger>
           <TooltipContent>{t("common.notifications")}</TooltipContent>
